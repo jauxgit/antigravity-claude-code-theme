@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      .twinkle-a { animation: twinkle 4.2s steps(2, end) infinite; }
+      .twinkle-b { animation: twinkle 5.6s steps(2, end) 1.5s infinite; }
+      .twinkle-c { animation: twinkle 6.4s steps(2, end) 3.1s infinite; }
+      .cloud-a   { animation: driftA 28s steps(14, end) infinite; }
+      .cloud-b   { animation: driftB 34s steps(16, end) infinite; }
+      .sun-glow  { animation: sunHum 7s steps(3, end) infinite; }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; }
+        50%      { opacity: 0.78; }
+      }
+      @keyframes driftA {
+        0%, 100% { transform: translateX(0px); }
+        50%      { transform: translateX(7px); }
+      }
+      @keyframes driftB {
+        0%, 100% { transform: translateX(0px); }
+        50%      { transform: translateX(-8px); }
+      }
+      @keyframes sunHum {
+        0%, 100% { opacity: 0.85; }
+        50%      { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .twinkle-a, .twinkle-b, .twinkle-c, .cloud-a, .cloud-b, .sun-glow { animation: none; }
+      }
+    </style>
+
+    <!-- Classic 8-bit 2x2 Bayer checkerboard dither patterns -->
+    <pattern id="ditherApricot" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#D97757" fill-opacity="0.085"/>
+      <rect x="2" y="2" width="2" height="2" fill="#D97757" fill-opacity="0.085"/>
+    </pattern>
+    <pattern id="ditherPaper" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#DFD7C8" fill-opacity="0.45"/>
+      <rect x="2" y="2" width="2" height="2" fill="#DFD7C8" fill-opacity="0.45"/>
+    </pattern>
+    <pattern id="pixelGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#3B2E25" fill-opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Claude Light warm ivory paper canvas -->
+  <rect width="400" height="250" fill="#FAF9F5"/>
+
+  <!-- Subtle stepped 8-bit top parchment header band and bottom desk band -->
+  <rect x="0" y="0" width="400" height="24" fill="#F3EFE5"/>
+  <rect x="0" y="24" width="400" height="10" fill="url(#ditherPaper)"/>
+  <rect x="0" y="224" width="400" height="26" fill="#F3EFE5"/>
+  <rect x="0" y="216" width="400" height="8" fill="url(#ditherPaper)"/>
+
+  <!-- Warm sunlit apricot stepped pixel glow in top-right outer corner -->
+  <g class="sun-glow">
+    <rect x="306" y="0" width="94" height="72" fill="url(#ditherApricot)"/>
+    <rect x="330" y="0" width="70" height="48" fill="#E69A7A" fill-opacity="0.08"/>
+    <rect x="352" y="0" width="48" height="28" fill="#D97757" fill-opacity="0.075"/>
+    <!-- Warm sand dither bottom-left -->
+    <rect x="0" y="184" width="84" height="66" fill="url(#ditherApricot)"/>
+    <rect x="0" y="206" width="54" height="44" fill="#DFC3A5" fill-opacity="0.14"/>
+  </g>
+
+  <!-- Pixel micro-grid ONLY in left and right outer wings (center reading zone stays pure!) -->
+  <rect x="0" y="0" width="82" height="250" fill="url(#pixelGrid)"/>
+  <rect x="318" y="0" width="82" height="250" fill="url(#pixelGrid)"/>
+
+  <!-- ================= OUTER LEFT WING: Sunlit Pixel Clouds and Cozy Shelf ================= -->
+  <!-- Pastel warm cream pixel cloud (upper-left) -->
+  <g transform="translate(14 38)">
+    <g class="cloud-a">
+      <rect x="8" y="0" width="12" height="2" fill="#FFFFFF" fill-opacity="0.88"/>
+      <rect x="4" y="2" width="22" height="2" fill="#FFFFFF" fill-opacity="0.88"/>
+      <rect x="2" y="4" width="28" height="4" fill="#FFFFFF" fill-opacity="0.82"/>
+      <rect x="0" y="8" width="34" height="2" fill="#EFE7D8"/>
+      <rect x="4" y="10" width="24" height="2" fill="#E2D7C5"/>
+    </g>
+  </g>
+
+  <!-- Twinkling pixel sparkles (left wing) -->
+  <g transform="translate(52 20)">
+    <g class="twinkle-a" fill="#C96442">
+      <rect x="2" y="0" width="2" height="6"/>
+      <rect x="0" y="2" width="6" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(26 98)">
+    <g class="twinkle-b" fill="#BA5B38">
+      <rect x="0" y="0" width="2" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(58 138)">
+    <g class="twinkle-c" fill="#C96442">
+      <rect x="1" y="0" width="2" height="4"/>
+      <rect x="0" y="1" width="4" height="2"/>
+    </g>
+  </g>
+
+  <!-- Cozy pixel book stack and terracotta potted plant on lower-left shelf -->
+  <g transform="translate(18 188)" opacity="0.34">
+    <rect x="-4" y="22" width="46" height="2" fill="#8C7B6B"/>
+    <rect x="-2" y="24" width="42" height="2" fill="#D4C9B8"/>
+    <!-- Pixel book stack -->
+    <rect x="0" y="18" width="18" height="4" fill="#9E5739"/>
+    <rect x="2" y="18" width="2" height="4" fill="#FAF9F5"/>
+    <rect x="2" y="14" width="14" height="4" fill="#4E7C5D"/>
+    <rect x="4" y="14" width="2" height="4" fill="#E8E4D8"/>
+    <!-- Pixel terracotta pot + cactus -->
+    <rect x="24" y="16" width="10" height="6" fill="#C4603E"/>
+    <rect x="23" y="14" width="12" height="2" fill="#D97757"/>
+    <rect x="27" y="6" width="4" height="8" fill="#4A8A5E"/>
+    <rect x="25" y="9" width="2" height="3" fill="#4A8A5E"/>
+    <rect x="31" y="8" width="2" height="4" fill="#5CA472"/>
+  </g>
+
+  <!-- ================= OUTER RIGHT WING: Pixel Claude Starburst and Mini Terminal ================= -->
+  <!-- Authentic 8-bit blocky Claude Starburst pixel emblem (upper-right) -->
+  <g transform="translate(342 18)" fill="#C96442" fill-opacity="0.22">
+    <rect x="14" y="14" width="6" height="6"/>
+    <rect x="16" y="2" width="2" height="12"/>
+    <rect x="16" y="20" width="2" height="12"/>
+    <rect x="2" y="16" width="12" height="2"/>
+    <rect x="20" y="16" width="12" height="2"/>
+    <rect x="6" y="6" width="3" height="3"/>
+    <rect x="9" y="9" width="3" height="3"/>
+    <rect x="12" y="12" width="2" height="2"/>
+    <rect x="25" y="6" width="3" height="3"/>
+    <rect x="22" y="9" width="3" height="3"/>
+    <rect x="20" y="12" width="2" height="2"/>
+    <rect x="6" y="25" width="3" height="3"/>
+    <rect x="9" y="22" width="3" height="3"/>
+    <rect x="12" y="20" width="2" height="2"/>
+    <rect x="25" y="25" width="3" height="3"/>
+    <rect x="22" y="22" width="3" height="3"/>
+    <rect x="20" y="20" width="2" height="2"/>
+  </g>
+
+  <!-- Pastel pixel cloud (right) -->
+  <g transform="translate(344 74)">
+    <g class="cloud-b">
+      <rect x="6" y="0" width="14" height="2" fill="#FFFFFF" fill-opacity="0.88"/>
+      <rect x="2" y="2" width="24" height="4" fill="#FFFFFF" fill-opacity="0.82"/>
+      <rect x="0" y="6" width="30" height="2" fill="#ECE4D6"/>
+    </g>
+  </g>
+
+  <!-- Twinkling pixel sparkles (right wing) -->
+  <g transform="translate(332 58)">
+    <g class="twinkle-b" fill="#BA5B38">
+      <rect x="1" y="0" width="2" height="4"/>
+      <rect x="0" y="1" width="4" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(366 128)">
+    <g class="twinkle-a" fill="#C96442">
+      <rect x="2" y="0" width="2" height="6"/>
+      <rect x="0" y="2" width="6" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(344 166)">
+    <g class="twinkle-c" fill="#9A6024">
+      <rect x="0" y="0" width="2" height="2"/>
+    </g>
+  </g>
+
+  <!-- Tiny retro pixel mini-computer on lower-right shelf -->
+  <g transform="translate(342 188)" opacity="0.34">
+    <rect x="-4" y="22" width="44" height="2" fill="#8C7B6B"/>
+    <rect x="-2" y="24" width="40" height="2" fill="#D4C9B8"/>
+    <rect x="6" y="6" width="20" height="14" fill="#7D7063"/>
+    <rect x="8" y="8" width="16" height="10" fill="#2A2622"/>
+    <rect x="10" y="10" width="6" height="2" fill="#D97757"/>
+    <rect x="10" y="14" width="10" height="2" fill="#73C088"/>
+    <rect x="12" y="20" width="8" height="2" fill="#63584D"/>
+  </g>
+
+  <!-- Subtle 8-bit corner frame brackets -->
+  <g fill="#3B2E25" fill-opacity="0.16">
+    <rect x="6" y="6" width="8" height="2"/>
+    <rect x="6" y="6" width="2" height="8"/>
+    <rect x="386" y="6" width="8" height="2"/>
+    <rect x="392" y="6" width="2" height="8"/>
+    <rect x="6" y="242" width="8" height="2"/>
+    <rect x="6" y="236" width="2" height="8"/>
+    <rect x="386" y="242" width="8" height="2"/>
+    <rect x="392" y="236" width="2" height="8"/>
+  </g>
+</svg>

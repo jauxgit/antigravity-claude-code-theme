@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-theme",
+  "displayName": "Claude Code Theme",
+  "version": "1.0.0",
+  "description": "Authentic Claude Code Desktop UI theme for Antigravity (Dark & Light) with an 8-bit warm terracotta pixel studio aesthetic and patrolling Clawd mascot.",
+  "author": {
+    "name": "JAUX",
+    "url": "https://github.com/jauxgit"
+  },
+  "homepage": "https://github.com/jauxgit/antigravity-claude-code-theme",
+  "repository": "https://github.com/jauxgit/antigravity-claude-code-theme",
+  "logo": "assets/logo.svg"
+}

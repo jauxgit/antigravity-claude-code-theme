@@ -1,0 +1,69 @@
+{
+  "id": "claude-code-light",
+  "label": "Claude Code",
+  "mode": "light",
+  "seeds": {
+    // Official Claude Desktop / Claude Code Light Mode core palette
+    "background": "#FAF9F5",
+    "foreground": "#1F1E1C",
+    "primary": "#BA5B38",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#A64A2B",
+
+    // Outer chrome & crisp retro 8-bit stationery borders
+    "sidebar": "#EFEAE0",
+    "card": "#FFFDF8",
+    "homeGlow": "#D977571E",
+    "border": "#3B2E253D",
+    "cardBorder": "#3B2E2578",
+
+    // Semantic & link accents
+    "link": "#B4502F",
+    "success": "#2D7A4D",
+    "warning": "#996009",
+    "error": "#C23B38",
+
+    // Strong contrast overrides
+    "sidebarStrong": "#E7E0D3",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#3B2E2566",
+    "cardBorderStrong": "#3B2E25B2"
+  },
+  "syntax": {
+    "comment": "#78756C",
+    "punctuation": "#636058",
+    "property": "#A64D30",
+    "deleted": "#C23B38",
+    "inserted": "#2D7A4D",
+    "tag": "#B4502F",
+    "constant": "#965826",
+    "number": "#9E5A1E",
+    "string": "#3B7A4A",
+    "attrName": "#965A28",
+    "builtin": "#2A6F85",
+    "operator": "#524F48",
+    "variable": "#2A2825",
+    "attrValue": "#3B7A4A",
+    "keyword": "#B85534",
+    "function": "#3264A8",
+    "className": "#8C5E14",
+    "regex": "#7E4B9E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-bg-light.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-mascots-light.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    }
+  }
+}

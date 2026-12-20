@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      .twinkle-a { animation: twinkle 4.2s steps(2, end) infinite; }
+      .twinkle-b { animation: twinkle 5.4s steps(2, end) 1.6s infinite; }
+      .twinkle-c { animation: twinkle 6.2s steps(2, end) 2.9s infinite; }
+      .cloud-l   { animation: cloudL 26s steps(12, end) infinite; }
+      .cloud-r   { animation: cloudR 30s steps(14, end) infinite; }
+
+      .home-patrol { animation: homePatrol 10s linear infinite; }
+      .home-facing {
+        transform-origin: 8px 5px;
+        animation: homeFace 10s steps(1, end) infinite;
+      }
+      .home-run  { animation: hShowRun 10s steps(1, end) infinite; }
+      .home-idle { animation: hShowIdle 10s steps(1, end) infinite; }
+      .home-trot { animation: hTrot 0.28s steps(2, end) infinite; }
+      .h-legs-a  { animation: hLegsA 0.28s steps(1, end) infinite; }
+      .h-legs-b  { animation: hLegsB 0.28s steps(1, end) infinite; }
+      .h-hop     { animation: hHop 10s ease-in-out infinite; }
+      .h-blink   { animation: hBlink 3.6s steps(1, end) infinite; }
+      .h-star    { animation: hStar 10s steps(3, end) infinite; }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; }
+        50%      { opacity: 0.85; }
+      }
+      @keyframes cloudL {
+        0%, 100% { transform: translateX(0px); }
+        50%      { transform: translateX(6px); }
+      }
+      @keyframes cloudR {
+        0%, 100% { transform: translateX(0px); }
+        50%      { transform: translateX(-7px); }
+      }
+      @keyframes homePatrol {
+        0%, 8%   { transform: translateX(10px); animation-timing-function: ease-in-out; }
+        42%, 58% { transform: translateX(84px); animation-timing-function: ease-in-out; }
+        92%, 100% { transform: translateX(10px); }
+      }
+      @keyframes homeFace {
+        0%, 51%   { transform: scaleX(1); }
+        52%, 96%  { transform: scaleX(-1); }
+        97%, 100% { transform: scaleX(1); }
+      }
+      @keyframes hShowRun {
+        0%, 7.9%    { opacity: 0; }
+        8%, 41.9%   { opacity: 1; }
+        42%, 57.9%  { opacity: 0; }
+        58%, 91.9%  { opacity: 1; }
+        92%, 100%   { opacity: 0; }
+      }
+      @keyframes hShowIdle {
+        0%, 7.9%    { opacity: 1; }
+        8%, 41.9%   { opacity: 0; }
+        42%, 57.9%  { opacity: 1; }
+        58%, 91.9%  { opacity: 0; }
+        92%, 100%   { opacity: 1; }
+      }
+      @keyframes hTrot {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(-1px); }
+      }
+      @keyframes hLegsA {
+        0%, 49%   { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes hLegsB {
+        0%, 49%   { opacity: 0; }
+        50%, 100% { opacity: 1; }
+      }
+      @keyframes hHop {
+        0%, 44%, 52%, 100% { transform: translateY(0px); }
+        48%                { transform: translateY(-3px); }
+      }
+      @keyframes hBlink {
+        0%, 90%, 100% { opacity: 0; }
+        92%, 96%      { opacity: 1; }
+      }
+      @keyframes hStar {
+        0%, 44%, 54%, 100% { opacity: 0; }
+        47%, 51%           { opacity: 0.92; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .twinkle-a, .twinkle-b, .twinkle-c, .cloud-l, .cloud-r,
+        .home-patrol, .home-facing, .home-run, .home-idle,
+        .home-trot, .h-legs-a, .h-legs-b, .h-hop, .h-blink, .h-star {
+          animation: none;
+        }
+        .home-run { opacity: 0; }
+        .home-idle { opacity: 1; }
+        .home-patrol { transform: translateX(48px); }
+      }
+    </style>
+
+    <pattern id="ditherPaper" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#DFD6C5" fill-opacity="0.48"/>
+      <rect x="2" y="2" width="2" height="2" fill="#DFD6C5" fill-opacity="0.48"/>
+    </pattern>
+    <pattern id="ditherApricot" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#D97757" fill-opacity="0.10"/>
+      <rect x="2" y="2" width="2" height="2" fill="#D97757" fill-opacity="0.10"/>
+    </pattern>
+    <pattern id="pixelGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#3B2E25" fill-opacity="0.09"/>
+    </pattern>
+    <pattern id="homeBricksLight" width="8" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="8" height="1" fill="#D5C8B6"/>
+      <rect x="0" y="0" width="3" height="1" fill="#E8DFD2"/>
+      <rect x="7" y="0" width="1" height="1" fill="#FAF9F5"/>
+      <rect x="0" y="1" width="8" height="3" fill="#BFAE98"/>
+      <rect x="3" y="1" width="1" height="3" fill="#FAF9F5"/>
+      <rect x="4" y="1" width="3" height="1" fill="#CEBFA9"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Claude Light warm ivory paper canvas -->
+  <rect width="400" height="225" fill="#FAF9F5"/>
+
+  <!-- Stepped 8-bit upper parchment band and dither transition -->
+  <rect x="0" y="0" width="400" height="28" fill="#F2ECE1"/>
+  <rect x="0" y="28" width="400" height="12" fill="url(#ditherPaper)"/>
+  <rect x="0" y="0" width="400" height="112" fill="url(#pixelGrid)"/>
+
+  <!-- Warm sunlit apricot glow behind emblem and runway -->
+  <rect x="116" y="0" width="168" height="78" fill="url(#ditherApricot)"/>
+  <rect x="148" y="4" width="104" height="58" fill="#E69A7A" fill-opacity="0.09"/>
+  <rect x="172" y="12" width="56" height="34" fill="#D97757" fill-opacity="0.08"/>
+
+  <!-- Left sky: pastel pixel clouds and terracotta sparkles -->
+  <g transform="translate(46 28)">
+    <g class="cloud-l">
+      <rect x="6" y="0" width="12" height="2" fill="#FFFFFF" fill-opacity="0.9"/>
+      <rect x="2" y="2" width="22" height="4" fill="#FFFFFF" fill-opacity="0.86"/>
+      <rect x="0" y="6" width="28" height="2" fill="#ECE4D6"/>
+      <rect x="4" y="8" width="20" height="2" fill="#E0D5C3"/>
+    </g>
+  </g>
+  <g transform="translate(114 18)">
+    <g class="twinkle-a" fill="#C96442">
+      <rect x="1" y="0" width="2" height="4"/>
+      <rect x="0" y="1" width="4" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(88 18)">
+    <g class="twinkle-b" fill="#BA5B38">
+      <rect x="0" y="0" width="2" height="2"/>
+    </g>
+  </g>
+
+  <!-- Right sky: pastel pixel cloud and sparkles -->
+  <g transform="translate(298 26)">
+    <g class="cloud-r">
+      <rect x="8" y="0" width="14" height="2" fill="#FFFFFF" fill-opacity="0.9"/>
+      <rect x="4" y="2" width="24" height="4" fill="#FFFFFF" fill-opacity="0.86"/>
+      <rect x="0" y="6" width="32" height="2" fill="#ECE4D6"/>
+      <rect x="4" y="8" width="22" height="2" fill="#E0D5C3"/>
+    </g>
+  </g>
+  <g transform="translate(274 16)">
+    <g class="twinkle-b" fill="#C96442">
+      <rect x="2" y="0" width="2" height="6"/>
+      <rect x="0" y="2" width="6" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(342 20)">
+    <g class="twinkle-c" fill="#BA5B38">
+      <rect x="1" y="0" width="2" height="4"/>
+      <rect x="0" y="1" width="4" height="2"/>
+    </g>
+  </g>
+  <g transform="translate(332 52)">
+    <g class="twinkle-a" fill="#8C7B6B">
+      <rect x="0" y="0" width="2" height="2"/>
+    </g>
+  </g>
+
+  <!-- Centerpiece 8-bit Pixel Claude Starburst Emblem -->
+  <g transform="translate(186 12)" fill="#C96442" fill-opacity="0.94">
+    <rect x="11" y="11" width="6" height="6"/>
+    <rect x="12" y="12" width="4" height="4" fill="#E08465"/>
+    <rect x="13" y="1" width="2" height="10"/>
+    <rect x="13" y="17" width="2" height="10"/>
+    <rect x="1" y="13" width="10" height="2"/>
+    <rect x="17" y="13" width="10" height="2"/>
+    <rect x="5" y="5" width="2" height="2"/>
+    <rect x="7" y="7" width="2" height="2"/>
+    <rect x="9" y="9" width="2" height="2"/>
+    <rect x="21" y="5" width="2" height="2"/>
+    <rect x="19" y="7" width="2" height="2"/>
+    <rect x="17" y="9" width="2" height="2"/>
+    <rect x="5" y="21" width="2" height="2"/>
+    <rect x="7" y="19" width="2" height="2"/>
+    <rect x="9" y="17" width="2" height="2"/>
+    <rect x="21" y="21" width="2" height="2"/>
+    <rect x="19" y="19" width="2" height="2"/>
+    <rect x="17" y="17" width="2" height="2"/>
+  </g>
+
+  <!-- Center 8-bit Pixel Brick Platform + Patrolling Clawd -->
+  <g transform="translate(144 58)">
+    <rect x="0" y="0" width="112" height="4" fill="url(#homeBricksLight)"/>
+    <rect x="-2" y="1" width="2" height="3" fill="#BA5B38" fill-opacity="0.85"/>
+    <rect x="112" y="1" width="2" height="3" fill="#BA5B38" fill-opacity="0.85"/>
+    <!-- Left pixel sprout -->
+    <rect x="2" y="-4" width="1" height="4" fill="#4A8A5E"/>
+    <rect x="1" y="-4" width="1" height="1" fill="#5CA472"/>
+    <rect x="3" y="-5" width="1" height="1" fill="#5CA472"/>
+    <!-- Right pixel warm lantern -->
+    <rect x="108" y="-6" width="1" height="6" fill="#7D7063"/>
+    <rect x="107" y="-9" width="3" height="3" fill="#C96442"/>
+    <rect x="108" y="-8" width="1" height="1" fill="#FFFDF8"/>
+
+    <!-- Clawd running along Home brick ledge (16x10 pixel sprite) -->
+    <g transform="translate(0 -10)">
+      <g class="home-patrol">
+        <rect x="3" y="9" width="10" height="1" fill="#3B2E25" fill-opacity="0.22"/>
+        <g class="home-facing">
+          <g class="home-run">
+            <g class="home-trot">
+              <rect x="0" y="5" width="2" height="2" fill="#B55233"/>
+              <rect x="14" y="3" width="2" height="2" fill="#CE6948"/>
+              <rect x="2" y="0" width="12" height="8" fill="#CE6948"/>
+              <rect x="2" y="0" width="12" height="1" fill="#E08465"/>
+              <rect x="2" y="7" width="12" height="1" fill="#B24E30"/>
+              <g class="h-legs-a">
+                <rect x="2" y="8" width="1" height="2" fill="#B24E30"/>
+                <rect x="5" y="8" width="1" height="1" fill="#A04528"/>
+                <rect x="10" y="8" width="1" height="1" fill="#A04528"/>
+                <rect x="13" y="8" width="1" height="2" fill="#B24E30"/>
+              </g>
+              <g class="h-legs-b">
+                <rect x="3" y="8" width="1" height="1" fill="#A04528"/>
+                <rect x="5" y="8" width="1" height="2" fill="#B24E30"/>
+                <rect x="10" y="8" width="1" height="2" fill="#B24E30"/>
+                <rect x="12" y="8" width="1" height="1" fill="#A04528"/>
+              </g>
+              <rect x="5" y="2" width="1" height="2" fill="#1F1E1C"/>
+              <rect x="11" y="2" width="1" height="2" fill="#1F1E1C"/>
+            </g>
+          </g>
+          <g class="home-idle">
+            <g class="h-star">
+              <rect x="12" y="-5" width="1" height="3" fill="#C96442"/>
+              <rect x="11" y="-4" width="3" height="1" fill="#C96442"/>
+            </g>
+            <g class="h-hop">
+              <rect x="0" y="4" width="2" height="2" fill="#CE6948"/>
+              <rect x="14" y="4" width="2" height="2" fill="#CE6948"/>
+              <rect x="2" y="0" width="12" height="8" fill="#CE6948"/>
+              <rect x="2" y="0" width="12" height="1" fill="#E08465"/>
+              <rect x="2" y="7" width="12" height="1" fill="#B24E30"/>
+              <rect x="3" y="8" width="1" height="2" fill="#B24E30"/>
+              <rect x="5" y="8" width="1" height="2" fill="#B24E30"/>
+              <rect x="10" y="8" width="1" height="2" fill="#B24E30"/>
+              <rect x="12" y="8" width="1" height="2" fill="#B24E30"/>
+              <rect x="4" y="2" width="1" height="2" fill="#1F1E1C"/>
+              <rect x="11" y="2" width="1" height="2" fill="#1F1E1C"/>
+              <g class="h-blink">
+                <rect x="4" y="2" width="1" height="1" fill="#CE6948"/>
+                <rect x="11" y="2" width="1" height="1" fill="#CE6948"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle 8-bit top corner frame brackets -->
+  <g fill="#BA5B38" fill-opacity="0.30">
+    <rect x="8" y="8" width="8" height="2"/>
+    <rect x="8" y="8" width="2" height="8"/>
+    <rect x="384" y="8" width="8" height="2"/>
+    <rect x="390" y="8" width="2" height="8"/>
+  </g>
+</svg>
