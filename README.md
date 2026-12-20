@@ -6,6 +6,22 @@
 
 ---
 
+## 🖼️ 预览 / Preview
+
+### 会话界面 / Chat View
+
+| Dark（深色模式） | Light（浅色模式） |
+| :---: | :---: |
+| ![Claude Code Dark Chat Preview](./previews/chat-dark.png) | ![Claude Code Light Chat Preview](./previews/chat-light.png) |
+
+### 首页界面 / Home View
+
+| Dark（深色首页） | Light（浅色首页） |
+| :---: | :---: |
+| ![Claude Code Dark Home Preview](./previews/home-dark.png) | ![Claude Code Light Home Preview](./previews/home-light.png) |
+
+---
+
 ## ✨ 特性亮点 / Features
 
 - **官方级 Claude 桌面端配色体系（Dark + Light 双模式配对）**
@@ -62,6 +78,7 @@ claude-code-theme/
 │   ├── chat-bg-light.svg        # 浅色会话 8-bit 像素工作室背景
 │   ├── chat-mascots-dark.svg    # 深色对话列像素边框与顶栏奔跑 Clawd
 │   └── chat-mascots-light.svg   # 浅色对话列像素边框与顶栏奔跑 Clawd
+├── previews/                    # README 预览截图（Dark/Light 对话与首页）
 ├── LICENSE
 └── README.md
 ```
